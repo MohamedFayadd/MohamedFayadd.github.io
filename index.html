@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en" data-type="montserrat" data-palette="revit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Fayad · MEP BIM Portfolio</title>
+<meta name="description" content="Mohamed Fayad, Mechanical / MEP BIM Engineer: Scan-to-BIM, MEP coordination and piping fabrication on U.S. construction projects.">
+<meta name="author" content="Mohamed Ahmed Fayad">
+<meta name="theme-color" content="#E8EBE8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohamed Fayad · MEP BIM Portfolio">
+<meta property="og:description" content="Mohamed Fayad, Mechanical / MEP BIM Engineer: Scan-to-BIM, MEP coordination and piping fabrication on U.S. construction projects.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,m="light";try{m=localStorage.getItem("mf-theme")||m}catch(e){}if(m==="light"){d.dataset.theme="light";document.querySelector('meta[name="theme-color"]').content="#E8EBE8"}})()</script>
+<style>
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:300 800;font-display:swap;src:url(fonts/montserrat-latin.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/hanken-grotesk-latin.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-400-latin.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-500-latin.woff2) format("woff2")}
+
+/* Dark theme by default (drawings converted to light linework on the page color).
+   Light theme via html[data-theme="light"]: drawings swap to img/light/, whose background is exactly --vellum #E8EBE8.
+   Layout: a drawing set. A title-block header, then sheets separated by thin sheet rules,
+   each sheet tagged like a drawing number. Pipe-system colors (CHW teal, HW brick) are the only accents. */
+:root{
+  --vellum:#E8EBE7;      /* page ground, drafting vellum */
+  --sheet:#F2F4F1;       /* raised paper */
+  --ink:#1F2A2E;         /* primary text, linework */
+  --graphite:#5C686B;    /* secondary text */
+  --rule:#C5CCC8;        /* hairlines */
+  --chw:#3E6E6F;         /* chilled water teal, main accent */
+  --hw:#9A5B47;          /* heating water brick, used sparingly */
+  --chw-soft:rgba(62,110,111,.10);
+  --draft:#8A6D2F;       /* draft-note marks */
+  --band:var(--sheet);--band-fg:var(--ink); /* closing contact band follows the page theme */
+  --paper:var(--vellum); /* ground under drawings */
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Hanken Grotesk","Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+:root{
+  --vellum:#161D20;--sheet:#1C2528;--ink:#DCE2DF;--graphite:#93A09F;--rule:#2F3B3E;
+  --chw:#7FB0AE;--hw:#C9876F;--chw-soft:rgba(127,176,174,.10);--draft:#D1B16A;--band:var(--sheet);--band-fg:var(--ink);--paper:transparent;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--vellum);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--chw);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;font-weight:600}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- title block header ---------- */
+.titleblock{display:grid;grid-template-columns:1fr auto auto;border-bottom:1px solid var(--ink);margin-top:20px}
+.titleblock > div{padding:10px 16px;border-left:1px solid var(--rule)}
+.titleblock > div:first-child{border-left:0;padding-left:0}
+.titleblock .k{color:var(--graphite);display:block;font-size:.65rem}
+.titleblock .v{font-family:var(--f-mono);font-size:.8rem}
+.draft-toggle{background:none;border:1px dashed var(--draft);color:var(--draft);font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;cursor:pointer;border-radius:2px}
+@media (max-width:640px){.titleblock{grid-template-columns:1fr auto}.titleblock .tb-rev{display:none}}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);padding-block:72px 56px}
+.hero .lede{max-width:60ch}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5.2rem);line-height:.95;font-variation-settings:"wdth" 118;font-weight:700;letter-spacing:-.01em}
+.hero h1 span{display:block;font-weight:300;color:var(--graphite)}
+.role{margin-top:22px;font-family:var(--f-display);font-variation-settings:"wdth" 112;font-size:1.15rem;font-weight:500}
+.role b{color:var(--chw);font-weight:600}
+.lede{margin-top:18px;max-width:52ch;color:var(--graphite);font-size:1.02rem}
+.facts{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 28px}
+.facts div{display:flex;flex-direction:column}
+.facts .mono{color:var(--graphite);font-size:.65rem}
+.facts span:last-child{font-weight:500}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-block:36px 24px}}
+
+/* ---------- sheets ---------- */
+.sheet{border-top:1px solid var(--ink);padding-block:28px 64px}
+.sheet-head{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:baseline;margin-bottom:36px}
+.sheet-no{font-family:var(--f-mono);font-size:.8rem;color:var(--chw)}
+.sheet-no small{display:block;color:var(--graphite);font-size:.65rem;letter-spacing:.08em}
+.sheet-head h2{font-size:clamp(1.7rem,3.4vw,2.6rem);font-variation-settings:"wdth" 115;line-height:1.05}
+.sheet-head p{margin-top:12px;max-width:62ch;color:var(--graphite)}
+.body-indent{margin-left:144px}
+@media (max-width:760px){.sheet-head{grid-template-columns:1fr;gap:6px}.body-indent{margin-left:0}}
+
+/* ---------- workflow pipe run ---------- */
+.run{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.run::before{content:"";position:absolute;left:0;right:0;top:15px;height:6px;border-top:1.5px solid var(--chw);border-bottom:1.5px solid var(--chw)}
+.node{position:relative;padding-right:18px}
+.node .dot{width:36px;height:36px;border:1.5px solid var(--chw);background:var(--vellum);border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:.72rem;color:var(--chw);position:relative}
+.node h3{margin-top:16px;font-size:1rem;font-variation-settings:"wdth" 108;line-height:1.2}
+.node p{margin-top:6px;font-size:.88rem;color:var(--graphite)}
+@media (max-width:860px){
+  .run{grid-template-columns:1fr;gap:22px;padding-left:0}
+  .run::before{left:15px;right:auto;top:0;bottom:0;width:6px;height:auto;border:0;border-left:1.5px solid var(--chw);border-right:1.5px solid var(--chw)}
+  .node{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:18px}
+  .node h3{margin-top:6px}
+  .node p{grid-column:2}
+}
+
+/* ---------- expertise ---------- */
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule)}
+.area{padding:24px 28px 28px 0;border-bottom:1px solid var(--rule)}
+.area:nth-child(odd){border-right:1px solid var(--rule)}
+.area:nth-child(even){padding-left:28px}
+.area .mono{color:var(--chw)}
+.area h3{font-size:1.25rem;margin-top:6px;font-variation-settings:"wdth" 110}
+.area ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.area li{font-size:.84rem;padding:3px 9px;border:1px solid var(--rule);border-radius:2px;background:var(--sheet)}
+.area.key{background:var(--chw-soft)}
+.area.key h3::after{content:"Core focus";font-family:var(--f-mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--chw);border:1px solid var(--chw);padding:1px 6px;margin-left:10px;vertical-align:middle;border-radius:2px}
+@media (max-width:760px){.areas{grid-template-columns:1fr}.area,.area:nth-child(even){padding:22px 0;border-right:0}.area.key{padding-inline:14px}}
+
+/* ---------- software as a schedule table ---------- */
+.schedule{width:100%;border-collapse:collapse;font-size:.92rem}
+.schedule th{font-family:var(--f-mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;color:var(--graphite);text-align:left;font-weight:500;padding:8px 12px 8px 0;border-bottom:1px solid var(--ink)}
+.schedule td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.schedule td:first-child{font-family:var(--f-mono);color:var(--chw);font-size:.75rem;width:56px}
+.schedule td:nth-child(2){font-weight:600;white-space:nowrap}
+.schedule td:last-child{color:var(--graphite)}
+.tablebox{overflow-x:auto}
+.tab-title{font-size:.7rem;font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--chw);font-weight:500;margin:44px 0 8px}
+
+/* ---------- experience ---------- */
+.jobs{display:flex;flex-direction:column}
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding-block:24px;border-top:1px solid var(--rule)}
+.job:first-child{border-top:0;padding-top:0}
+.job .when{font-family:var(--f-mono);font-size:.78rem;color:var(--graphite)}
+.job .when b{display:block;color:var(--ink);font-weight:500;font-size:.85rem}
+.job h3{font-size:1.2rem;font-variation-settings:"wdth" 110}
+.job h3 em{font-style:normal;font-weight:400;color:var(--graphite)}
+.job ul{margin:12px 0 0;padding-left:18px}
+.job li{margin-top:5px}
+.job li::marker{color:var(--chw)}
+.job.current .when b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--chw);margin-right:8px;vertical-align:1px}
+@media (max-width:760px){.job{grid-template-columns:1fr;gap:6px}}
+
+
+/* ---------- real plates ---------- */
+.plates-real{display:flex;flex-direction:column;gap:32px;margin-top:40px}
+.plates-real.ff{margin-top:24px}
+.prow{display:grid;grid-template-columns:var(--cols);gap:20px;align-items:start}
+.shot-fig{margin:0;min-width:0}
+.shot{position:relative;display:block;width:100%;padding:0;border:0;background:var(--paper);cursor:zoom-in;overflow:hidden;isolation:isolate}
+.shot.screen{border:1px solid var(--rule)}
+.shot img{display:block;width:100%;height:auto;max-width:100%}
+.shot i{position:absolute;width:14px;height:14px;border-color:var(--graphite);z-index:1;border-style:solid;border-width:0;pointer-events:none}
+.shot i:nth-of-type(1){top:6px;left:6px;border-top-width:1.5px;border-left-width:1.5px}
+.shot i:nth-of-type(2){top:6px;right:6px;border-top-width:1.5px;border-right-width:1.5px}
+.shot i:nth-of-type(3){bottom:6px;left:6px;border-bottom-width:1.5px;border-left-width:1.5px}
+.shot i:nth-of-type(4){bottom:6px;right:6px;border-bottom-width:1.5px;border-right-width:1.5px}
+.shot .zoom{position:absolute;right:28px;bottom:10px;background:rgba(31,42,46,.85);color:#F2F4F1;padding:3px 8px;font-size:.6rem;opacity:0;transition:opacity .2s}
+.shot:hover .zoom,.shot:focus-visible .zoom{opacity:1}
+@media (max-width:760px){.prow{grid-template-columns:1fr}}
+.lightbox{position:fixed;inset:0;z-index:50;background:#0E1315;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 12px) max(12px,env(safe-area-inset-left,0px))}
+.lightbox[hidden]{display:none}
+.lightbox .lb-bar{display:flex;justify-content:space-between;align-items:center;color:#E8EBE7;gap:12px;padding-bottom:10px}
+.lightbox .lb-bar button{background:none;border:1px solid rgba(232,235,231,.4);color:#E8EBE7;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;cursor:pointer;border-radius:2px}
+.lightbox .lb-scroll{flex:1;overflow:auto;display:flex;align-items:flex-start;justify-content:center;background:#161D20}
+.lightbox img{max-width:none;width:auto;height:auto;display:block}
+.lightbox.fit img{max-width:100%;max-height:100%;margin:auto}
+
+/* ---------- case study ---------- */
+.school-photo{margin:0 0 28px}
+.school-photo img{display:block;width:100%;height:auto;max-width:100%;max-height:520px;object-fit:cover}
+.school-photo figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--graphite);font-size:.62rem;padding-top:8px;border-top:1px solid var(--rule);margin-top:0}
+
+.case-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ink);background:var(--sheet)}
+.case-meta div{padding:12px 14px;border-left:1px solid var(--rule)}
+.case-meta div:first-child{border-left:0}
+.case-meta .mono{color:var(--graphite);font-size:.62rem;display:block}
+.case-meta span:last-child{font-weight:500}
+@media (max-width:760px){.case-meta{grid-template-columns:1fr 1fr}.case-meta div:nth-child(3){border-left:0}.case-meta div:nth-child(n+3){border-top:1px solid var(--rule)}}
+.case-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;margin-top:36px}
+.case-intro p{max-width:60ch}
+.case-intro h3{font-size:.7rem;font-family:var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--graphite);font-weight:500;margin-bottom:10px}
+.resp{list-style:none;padding:0;margin:0;columns:2;column-gap:24px;font-size:.9rem}
+.resp li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--rule)}
+@media (max-width:860px){.case-intro{grid-template-columns:1fr}.resp{columns:1}}
+
+.plates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:40px}
+.plate{grid-column:span 3;display:flex;flex-direction:column;min-width:0}
+.plate.wide{grid-column:span 6}
+.plate.third{grid-column:span 2}
+.frame{position:relative;aspect-ratio:16/10;max-width:100%;border:1px solid var(--rule);background:
+  linear-gradient(var(--rule) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/24px 24px,var(--sheet);
+  display:grid;place-items:center;overflow:hidden}
+.plate.wide .frame{aspect-ratio:21/9}
+.frame::before{content:"";position:absolute;inset:0;background:var(--sheet);opacity:.72}
+.frame .await{position:relative;text-align:center;color:var(--graphite);padding:16px}
+.frame .await .mono{display:block;color:var(--chw);margin-bottom:6px}
+.frame .await span:last-child{font-size:.88rem}
+.frame i{position:absolute;width:14px;height:14px;border-color:var(--ink);border-style:solid;border-width:0}
+.frame i:nth-of-type(1){top:6px;left:6px;border-top-width:1.5px;border-left-width:1.5px}
+.frame i:nth-of-type(2){top:6px;right:6px;border-top-width:1.5px;border-right-width:1.5px}
+.frame i:nth-of-type(3){bottom:6px;left:6px;border-bottom-width:1.5px;border-left-width:1.5px}
+.frame i:nth-of-type(4){bottom:6px;right:6px;border-bottom-width:1.5px;border-right-width:1.5px}
+.cap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin-top:10px;font-size:.88rem}
+.cap .mono{color:var(--chw);padding-top:2px}
+.cap b{font-weight:600;display:block}
+.cap span{color:var(--graphite)}
+@media (max-width:760px){.plate,.plate.third,.plate.wide{grid-column:span 6}.plate.wide .frame{aspect-ratio:16/10}}
+
+.storyline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--rule)}
+.storyline div{padding:18px 20px 0 0}
+.storyline div + div{padding-left:20px;border-left:1px solid var(--rule)}
+.storyline .mono{color:var(--graphite);font-size:.62rem}
+.storyline h4{margin:6px 0 6px;font-family:var(--f-display);font-size:1rem;font-weight:600}
+.storyline p{font-size:.87rem;color:var(--graphite)}
+.storyline .fab .mono{color:var(--hw)}
+@media (max-width:860px){.storyline{grid-template-columns:1fr 1fr}.storyline div:nth-child(3){padding-left:0;border-left:0}}
+@media (max-width:480px){.storyline{grid-template-columns:1fr}.storyline div + div{padding-left:0;border-left:0;border-top:1px solid var(--rule);margin-top:16px}}
+
+/* ---------- more projects ---------- */
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.more article{border-top:2px solid var(--ink);padding-top:14px}
+.more .mono{color:var(--graphite);font-size:.62rem}
+.more h3{font-size:1.1rem;margin-top:6px;font-variation-settings:"wdth" 108}
+.more p{margin-top:8px;font-size:.9rem;color:var(--graphite)}
+.more article.slot{border-top-style:dashed;border-top-color:var(--rule)}
+@media (max-width:860px){.more{grid-template-columns:1fr}}
+
+/* ---------- academic projects ---------- */
+.sys{margin-top:40px}
+.sys:first-of-type{margin-top:0}
+.sys + .sys{padding-top:40px;border-top:1px dashed var(--rule)}
+.sys-head{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:baseline}
+.sys-head h3{font-size:1.3rem;display:flex;align-items:center;gap:10px}
+.sys-head p{color:var(--graphite);max-width:64ch;font-size:.95rem}
+.sw{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.sys .plates{margin-top:22px}
+@media (max-width:760px){.sys-head{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- codes ---------- */
+.codes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.codes article{padding:20px 22px 24px 0;border-bottom:1px solid var(--rule)}
+.codes article:not(:nth-child(4n+1)){padding-left:22px;border-left:1px solid var(--rule)}
+.codes .mono{color:var(--chw);font-size:.62rem}
+.codes article.fire .mono{color:var(--hw)}
+.codes h3{font-size:1.6rem;margin:6px 0 8px;letter-spacing:.01em}
+.codes p{font-size:.9rem;color:var(--graphite)}
+.codes p.sub{margin-top:8px;font-size:.82rem}
+.codes article.slot h3{color:var(--graphite)}
+@media (max-width:860px){.codes{grid-template-columns:1fr 1fr}.codes article:not(:nth-child(4n+1)){padding-left:0;border-left:0}.codes article:nth-child(even){padding-left:22px;border-left:1px solid var(--rule)}}
+@media (max-width:520px){.codes{grid-template-columns:1fr}.codes article:nth-child(even){padding-left:0;border-left:0}}
+
+/* ---------- education ---------- */
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.edu h3{font-size:1.15rem;font-variation-settings:"wdth" 110}
+.edu .mono{color:var(--graphite);font-size:.65rem;margin-bottom:12px;display:block}
+.edu p{margin-top:8px;color:var(--graphite);font-size:.93rem;max-width:58ch}
+.certs{list-style:none;padding:0;margin:0}
+.certs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:.93rem}
+.certs li span:last-child{font-family:var(--f-mono);font-size:.75rem;color:var(--graphite);white-space:nowrap}
+@media (max-width:760px){.edu{grid-template-columns:1fr}}
+
+/* ---------- contact ---------- */
+.contact{background:var(--band);color:var(--band-fg);margin-top:24px;border-top:1px solid var(--ink)}
+.contact .wrap{padding-block:56px}
+.contact h2{font-size:clamp(2rem,5vw,3.6rem);font-variation-settings:"wdth" 120;font-weight:300;line-height:1}
+.contact h2 b{font-weight:700}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center;margin-top:36px;border-top:1px solid color-mix(in srgb,var(--band-fg) 25%,transparent);padding-top:28px}
+.clist{display:grid;grid-template-columns:repeat(2,max-content);column-gap:clamp(48px,8vw,120px);row-gap:26px}
+.clist .mono{opacity:.6;font-size:.62rem;display:block;margin-bottom:5px}
+.clist div{min-width:0;white-space:nowrap;font-size:1.06rem}
+.copy{background:none;border:1px solid color-mix(in srgb,var(--band-fg) 35%,transparent);color:inherit;font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;margin-left:8px;cursor:pointer;border-radius:2px}
+.qrbox{display:flex;flex-direction:column;align-items:center;gap:10px}
+.qrtile{background:#F4F6F3;color:#1F2A2E;padding:10px;border-radius:2px;width:112px;height:112px;border:1px solid var(--rule)}
+.qr{display:block;width:100%;height:100%}
+.qrbox .mono{opacity:.7;font-size:.65rem}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:48px;opacity:.55}
+@media (max-width:860px){.cbody{grid-template-columns:1fr;gap:32px}.qrbox{flex-direction:row;align-items:center;gap:16px}}
+@media (max-width:620px){.clist{grid-template-columns:minmax(0,1fr)}.clist div{white-space:normal;overflow-wrap:anywhere}}
+
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px}
+.about-text{display:flex;flex-direction:column;gap:16px;max-width:62ch}
+.about-text .big{font-family:var(--f-display);font-variation-settings:"wdth" 106;font-size:1.3rem;line-height:1.45;color:var(--ink)}
+.about-text p{color:var(--graphite)}
+.quick{margin:0;border-top:1px solid var(--ink)}
+.quick div{padding:11px 0;border-bottom:1px solid var(--rule)}
+.quick dt{color:var(--chw);font-size:.62rem}
+.quick dd{margin:3px 0 0;font-size:.93rem}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:28px}}
+
+/* ---------- color options (preview only) ---------- */
+html[data-palette="navy"]{--vellum:#E7E9EC;--sheet:#F3F4F6;--ink:#1A2332;--graphite:#5A6473;--rule:#C6CBD3;--chw:#2F5680;--hw:#A0703F;--chw-soft:rgba(47,86,128,.10)}
+html[data-palette="navy"]{--vellum:#121822;--sheet:#18202C;--ink:#DDE2EA;--graphite:#8E99AA;--rule:#2A3444;--chw:#8FB0D6;--hw:#D2A06A;--chw-soft:rgba(143,176,214,.10)}
+html[data-palette="olive"]{--vellum:#E9E8E2;--sheet:#F3F2EE;--ink:#23251F;--graphite:#62655A;--rule:#CBCAC0;--chw:#5B6B3A;--hw:#9A5B3E;--chw-soft:rgba(91,107,58,.10)}
+html[data-palette="olive"]{--vellum:#171814;--sheet:#1E1F1A;--ink:#E1E2DA;--graphite:#9A9C8F;--rule:#33352D;--chw:#A9B97F;--hw:#C98A6A;--chw-soft:rgba(169,185,127,.10)}
+html[data-palette="slate"]{--vellum:#E5E6E6;--sheet:#F1F2F2;--ink:#222628;--graphite:#606669;--rule:#C8CBCC;--chw:#4E5F6C;--hw:#8C6B4F;--chw-soft:rgba(78,95,108,.10)}
+html[data-palette="revit"]{--vellum:#222A33;--sheet:#29313D;--ink:#DDE2E8;--graphite:#939DAB;--rule:#37404D;--chw:#7FB0AE;--hw:#C9876F;--chw-soft:rgba(127,176,174,.10)}
+html[data-palette="revit"] .shot.screen{border-color:transparent}
+html[data-palette="revit"] .lightbox .lb-scroll{background:#222A33}
+html[data-palette="slate"]{--vellum:#151718;--sheet:#1C1F20;--ink:#DFE2E3;--graphite:#979DA0;--rule:#2E3335;--chw:#A3B4C2;--hw:#C6A27F;--chw-soft:rgba(163,180,194,.10)}
+
+/* ---------- light theme (vellum fixed at #E8EBE8 = exact decoded background of img/light/*) ---------- */
+html[data-theme="light"]{--vellum:#E8EBE8;--sheet:#F2F4F1;--ink:#1F2A2E;--graphite:#5C686B;--rule:#C5CCC8;--chw:#3E6E6F;--hw:#9A5B47;--chw-soft:rgba(62,110,111,.10);--draft:#8A6D2F;--paper:transparent;color-scheme:light}
+html[data-theme="light"][data-palette="navy"]{--chw:#2F5680;--hw:#A0703F;--chw-soft:rgba(47,86,128,.10)}
+html[data-theme="light"][data-palette="olive"]{--chw:#5B6B3A;--hw:#9A5B3E;--chw-soft:rgba(91,107,58,.10)}
+html[data-theme="light"][data-palette="slate"]{--chw:#4E5F6C;--hw:#8C6B4F;--chw-soft:rgba(78,95,108,.10)}
+html[data-theme="light"] .shot[data-light]{border-color:transparent}
+html[data-theme="light"] .lightbox .lb-scroll{background:#E8EBE8}
+
+/* ---------- type options (preview only) ---------- */
+html[data-type="industrial"]{--f-display:"Big Shoulders Display","Arial Narrow",sans-serif;--f-body:"Work Sans","Segoe UI",sans-serif}
+html[data-type="industrial"] h1,html[data-type="industrial"] h2,html[data-type="industrial"] h3,html[data-type="industrial"] .role,html[data-type="industrial"] .about-text .big{letter-spacing:.01em}
+html[data-type="industrial"] .hero h1{font-size:clamp(3.4rem,9vw,7rem);font-weight:800;line-height:.88;text-transform:uppercase}
+html[data-type="industrial"] .sheet-head h2{font-size:clamp(2.1rem,4.4vw,3.3rem);font-weight:700;text-transform:uppercase}
+html[data-type="industrial"] .role{font-size:1.45rem;font-weight:500}
+html[data-type="industrial"] .about-text .big{font-size:1.65rem;line-height:1.3}
+html[data-type="industrial"] .job h3,html[data-type="industrial"] .area h3{font-size:1.45rem}
+html[data-type="montserrat"]{--f-display:"Montserrat","Segoe UI",sans-serif;--f-body:"Hanken Grotesk","Segoe UI",sans-serif}
+html[data-type="montserrat"] .hero h1{letter-spacing:-.02em}
+html[data-type="montserrat"] .sheet-head h2{letter-spacing:-.01em}
+html[data-type="modern"]{--f-display:"Bricolage Grotesque","Segoe UI",sans-serif;--f-body:"Figtree","Segoe UI",sans-serif}
+html[data-type="editorial"]{--f-display:"Instrument Serif",Georgia,serif;--f-body:"Instrument Sans","Segoe UI",sans-serif}
+html[data-type="editorial"] h1,html[data-type="editorial"] h2,html[data-type="editorial"] h3{font-weight:400}
+html[data-type="editorial"] .hero h1{font-size:clamp(3rem,8vw,6.4rem);letter-spacing:-.02em}
+html[data-type="geometric"]{--f-display:"Syne","Segoe UI",sans-serif;--f-body:"Manrope","Segoe UI",sans-serif}
+.typebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;padding:10px 12px;border:1px dashed var(--draft)}
+.typebar .mono{color:var(--draft);font-size:.65rem;margin-right:6px}
+.typebar button{font:500 .8rem var(--f-body);background:var(--sheet);color:var(--ink);border:1px solid var(--rule);padding:5px 10px;border-radius:2px;cursor:pointer}
+.typebar .chip{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.typebar button[aria-pressed="true"]{border-color:var(--chw);color:var(--chw);background:var(--chw-soft)}
+
+/* ---------- draft marks ---------- */
+.tbc{font-family:var(--f-mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--draft);border:1px dashed var(--draft);padding:0 5px;border-radius:2px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+html.clean .tbc,html.clean .draft-only{display:none}
+.draft-note{border:1px dashed var(--draft);color:var(--draft);padding:12px 14px;font-size:.85rem;margin-top:20px;max-width:72ch}
+.draft-note b{font-family:var(--f-mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+
+/* ---------- motion layer ----------
+   Everything below only runs when JS adds html.motion (skipped for prefers-reduced-motion).
+   Without it the page is complete and static. */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0 -16px;z-index:-1;pointer-events:none;
+  background:radial-gradient(240px circle at var(--mx,78%) var(--my,42%),color-mix(in srgb,var(--chw) 14%,transparent),transparent 70%),
+    linear-gradient(color-mix(in srgb,var(--chw) 30%,transparent) 1px,transparent 1px) 0 0/24px 24px,
+    linear-gradient(90deg,color-mix(in srgb,var(--chw) 30%,transparent) 1px,transparent 1px) 0 0/24px 24px;
+  -webkit-mask-image:radial-gradient(300px circle at var(--mx,78%) var(--my,42%),#000,rgba(0,0,0,.35) 45%,transparent 72%);
+  mask-image:radial-gradient(300px circle at var(--mx,78%) var(--my,42%),#000,rgba(0,0,0,.35) 45%,transparent 72%)}
+.run .node{z-index:1}
+.run::after{content:"";position:absolute;left:0;right:0;top:18px;height:3px;z-index:0;pointer-events:none;opacity:0;
+  background:repeating-linear-gradient(90deg,var(--chw) 0 8px,transparent 8px 20px)}
+@media (max-width:860px){.run::after{left:18px;right:auto;top:0;bottom:0;width:3px;height:auto;
+  background:repeating-linear-gradient(180deg,var(--chw) 0 8px,transparent 8px 20px)}}
+html.motion .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+html.motion .rv.in{opacity:1;transform:none}
+html.motion .run::after{transform:scaleX(0);transform-origin:left center;transition:transform 1.6s cubic-bezier(.5,0,.2,1) .2s,opacity .3s .2s}
+html.motion .run.in::after{transform:none;opacity:.55;animation:run-flow 1.4s linear 1.8s infinite}
+@media (max-width:860px){html.motion .run::after{transform:scaleY(0);transform-origin:center top}
+  html.motion .run.in::after{transform:none;animation-name:run-flow-v}}
+@keyframes run-flow{from{background-position:0 0}to{background-position:20px 0}}
+@keyframes run-flow-v{from{background-position:0 0}to{background-position:0 20px}}
+html.motion .run .node .dot{transition:background-color .5s,color .5s}
+html.motion .run.in .node .dot{background:var(--chw);color:var(--vellum);animation:ping 1s ease-out both}
+html.motion .run .node h3,html.motion .run .node p{opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+html.motion .run.in .node h3,html.motion .run.in .node p{opacity:1;transform:none}
+html.motion .run.in .node:nth-child(1) .dot{transition-delay:0.25s;animation-delay:0.25s}
+html.motion .run.in .node:nth-child(1) h3,html.motion .run.in .node:nth-child(1) p{transition-delay:0.35s}
+html.motion .run.in .node:nth-child(2) .dot{transition-delay:0.57s;animation-delay:0.57s}
+html.motion .run.in .node:nth-child(2) h3,html.motion .run.in .node:nth-child(2) p{transition-delay:0.67s}
+html.motion .run.in .node:nth-child(3) .dot{transition-delay:0.89s;animation-delay:0.89s}
+html.motion .run.in .node:nth-child(3) h3,html.motion .run.in .node:nth-child(3) p{transition-delay:0.99s}
+html.motion .run.in .node:nth-child(4) .dot{transition-delay:1.21s;animation-delay:1.21s}
+html.motion .run.in .node:nth-child(4) h3,html.motion .run.in .node:nth-child(4) p{transition-delay:1.31s}
+html.motion .run.in .node:nth-child(5) .dot{transition-delay:1.53s;animation-delay:1.53s}
+html.motion .run.in .node:nth-child(5) h3,html.motion .run.in .node:nth-child(5) p{transition-delay:1.63s}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--chw) 55%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
+html.motion .shot img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+html.motion .shot:hover img{transform:scale(1.015)}
+html.motion .shot i{transition:transform .35s ease,border-color .35s}
+html.motion .shot:hover i{border-color:var(--chw)}
+html.motion .shot:hover i:nth-of-type(1){transform:translate(4px,4px)}
+html.motion .shot:hover i:nth-of-type(2){transform:translate(-4px,4px)}
+html.motion .shot:hover i:nth-of-type(3){transform:translate(4px,-4px)}
+html.motion .shot:hover i:nth-of-type(4){transform:translate(-4px,-4px)}
+html.motion .shot.scan:not(.scanned) img{clip-path:inset(0 100% 0 0)}
+html.motion .shot.scan.go img{animation:scan-reveal 2s cubic-bezier(.55,.05,.35,1) forwards}
+.shot.scan::after{content:"";position:absolute;top:0;bottom:0;left:0;width:2px;z-index:2;pointer-events:none;opacity:0;
+  background:var(--chw);box-shadow:0 0 14px 3px color-mix(in srgb,var(--chw) 55%,transparent)}
+html.motion .shot.scan.go::after{animation:scan-line 2s cubic-bezier(.55,.05,.35,1) forwards}
+@keyframes scan-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes scan-line{0%{left:0;opacity:1}90%{opacity:1}100%{left:calc(100% - 2px);opacity:0}}
+html.theming body,html.theming body *{transition:background-color .45s ease,color .45s ease,border-color .45s ease !important}
+html.motion .shot img.swap{opacity:0;transition:opacity .2s ease !important}
+html.motion .shot img.swapin{transition:opacity .35s ease !important}
+@media print{html.motion .rv{opacity:1!important;transform:none!important}html.motion .shot.scan img{clip-path:none!important}.hero::before{display:none}}
+
+/* ---------- website additions ---------- */
+.tb-theme{display:flex;flex-direction:column;justify-content:center}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden;margin-top:3px}
+.seg button{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;background:none;color:var(--graphite);border:0;padding:5px 11px;cursor:pointer;line-height:1.2}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--chw-soft);color:var(--chw)}
+.seg button:focus-visible{outline:2px solid var(--chw);outline-offset:-2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="titleblock" aria-label="Document title block">
+    <div><span class="k mono">Drawing set</span><span class="v">Portfolio · MEP BIM · Mechanical</span></div>
+    <div class="tb-rev"><span class="k mono">Rev</span><span class="v">A · Nov 2026</span></div>
+    <div class="tb-theme"><span class="k mono">Theme</span><span class="seg" role="group" aria-label="Color theme"><button type="button" data-mode="dark" aria-pressed="false">Dark</button><button type="button" data-mode="light" aria-pressed="true">Light</button></span></div>
+  </header>
+  
+
+  <section class="hero" aria-labelledby="name">
+    <div>
+      <h1 id="name">Mohamed<span>Ahmed Fayad</span></h1>
+      <p class="role">Mechanical / <b>MEP BIM Engineer</b> · Scan-to-BIM, coordination &amp; piping fabrication</p>
+      <p class="lede">Mechanical engineer from Alexandria, Egypt, working on U.S. construction projects. I model MEP systems from site scans, coordinate them with every trade, and turn piping into shop drawings and spool maps ready for fabrication.</p>
+      <div class="facts">
+        <div><span class="mono">Based in</span><span>Alexandria, Egypt</span></div>
+        <div><span class="mono">Availability</span><span>Open to relocation</span></div>
+        <div><span class="mono">Languages</span><span>Arabic · English</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="sheet" aria-labelledby="ab">
+    <div class="sheet-head">
+      <div class="sheet-no">M-001<small>About</small></div>
+      <div><h2 id="ab">Hi, I'm Mohamed.</h2></div>
+    </div>
+    <div class="about body-indent">
+      <div class="about-text">
+        <p class="big">I'm a mechanical engineer from Alexandria, Egypt. I graduated from Alexandria University in 2024 and moved straight into BIM. Today I work as a Mechanical BIM Engineer on U.S. construction projects.</p>
+        <p>My way into BIM went through the field. During my military service I ran plumbing design and review in the Navy's technical office and supervised work on site at the East Alexandria Development Project. Watching drawings meet the real building taught me to model what is actually there and to draw what a crew can actually build.</p>
+        <p>I like owning a scope from start to finish, and I like the people side of the job. I sit in coordination meetings with U.S. clients and contractors, answer technical questions, and guide fresh engineers who are new to BIM.</p>
+        
+      </div>
+      <dl class="quick">
+        <div><dt class="mono">Based in</dt><dd>Alexandria, Egypt · open to relocation</dd></div>
+        <div><dt class="mono">Languages</dt><dd>Arabic (native), English (professional, B2)</dd></div>
+        <div><dt class="mono">Degree</dt><dd>B.Sc. Mechanical Engineering, Alexandria University, 2024</dd></div>
+        <div><dt class="mono">Focus</dt><dd>Scan-to-BIM, MEP coordination, piping fabrication</dd></div>
+        <div><dt class="mono">Looking for</dt><dd>BIM Engineer, BIM Coordinator, MEP Fabrication or VDC roles</dd></div>
+        <div><dt class="mono">Before BIM</dt><dd>HVAC &amp; firefighting sub-team leader on my graduation project; first place at MATE ROV Egypt with the MIA team</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ===== Experience ===== -->
+  <section class="sheet" aria-labelledby="xp">
+    <div class="sheet-head">
+      <div class="sheet-no">M-002<small>Experience</small></div>
+      <div><h2 id="xp">Experience</h2></div>
+    </div>
+    <div class="jobs">
+      <article class="job current">
+        <div class="when"><b>May 2026 – Present</b>U.S. projects</div>
+        <div><h3>Mechanical BIM Engineer <em>· CPM Enterprises</em></h3>
+          <ul>
+            <li>MEP modeling and Scan-to-BIM in Revit, built from point cloud data and field-verified information.</li>
+            <li>Multidisciplinary coordination in Navisworks: clash detection, resolution and piping route optimization.</li>
+            <li>Mechanical piping shop and fabrication drawings in Revit and CADmep.</li>
+            <li>Spool maps and spool drawings: segmentation, dimensions, cut lengths, fitting locations and fabrication optimization.</li>
+            <li>Review of design drawings, specifications, equipment submittals and RFIs; coordination of field changes.</li>
+            <li>Meetings and technical correspondence with U.S. clients, contractors and project teams; tracking of assigned deliverables.</li>
+          </ul></div>
+      </article>
+      <article class="job">
+        <div class="when"><b>Mar 2026 – May 2026</b>KSA &amp; GCC projects</div>
+        <div><h3>Mechanical BIM Engineer <em>· INSTUDIO</em></h3>
+          <ul><li>Detailed MEP shop drawings in Revit.</li><li>Clash detection and coordination in Navisworks Manage.</li></ul></div>
+      </article>
+      <article class="job">
+        <div class="when"><b>Jan 2025 – Mar 2026</b>Military service</div>
+        <div><h3>Technical Office Engineer, Plumbing <em>· Egyptian Naval Forces, Engineering Division</em></h3>
+          <ul><li>Design, review and coordination of plumbing systems in Revit MEP for Navy building projects.</li><li>Site supervisor on the East Alexandria Development Project, coordinating site activities.</li></ul></div>
+      </article>
+    </div>
+    
+  </section>
+
+  <!-- ===== Workflow ===== -->
+  <section class="sheet" aria-labelledby="wf">
+    <div class="sheet-head">
+      <div class="sheet-no">M-003<small>Skills</small></div>
+      <div>
+        <h2 id="wf">From point cloud to spool</h2>
+        <p>The skills I use, in the order a renovation job needs them. Each step feeds the next, from the existing building to the fabrication shop.</p>
+      </div>
+    </div>
+    <div class="run">
+      <div class="node"><div class="dot">01</div><h3>Scan-to-BIM</h3><p>Point clouds in ReCap, existing systems modeled and field-verified.</p></div>
+      <div class="node"><div class="dot">02</div><h3>MEP modeling</h3><p>HVAC, heating and chilled water, plumbing, equipment connections in Revit.</p></div>
+      <div class="node"><div class="dot">03</div><h3>Coordination</h3><p>Federated models, clash detection and routing changes in Navisworks.</p></div>
+      <div class="node"><div class="dot">04</div><h3>Fabrication model</h3><p>Fabrication parts in Revit and CADmep, built to real fittings and joints.</p></div>
+      <div class="node"><div class="dot">05</div><h3>Spool maps</h3><p>Segmentation, cut lengths, elevations, BOM and shop drawings.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== Expertise ===== -->
+  <section class="sheet" aria-labelledby="ex">
+    <div class="sheet-head">
+      <div class="sheet-no">M-004<small>Skills</small></div>
+      <div><h2 id="ex">What I bring to a team</h2></div>
+    </div>
+    <div class="areas">
+      <div class="area"><span class="mono">A</span><h3>Scan-to-BIM &amp; existing conditions</h3>
+        <ul><li>Point cloud integration</li><li>Existing MEP modeling</li><li>Field-verified models</li><li>Drawing vs. site discrepancies</li><li>Partially scanned areas</li></ul></div>
+      <div class="area"><span class="mono">B</span><h3>MEP BIM modeling</h3>
+        <ul><li>HVAC ductwork</li><li>Heating &amp; chilled water</li><li>Plumbing</li><li>Mechanical rooms</li><li>Rooftop equipment</li><li>Documentation</li></ul></div>
+      <div class="area"><span class="mono">C</span><h3>BIM coordination</h3>
+        <ul><li>Federated models</li><li>Clash detection &amp; resolution</li><li>Routing optimization</li><li>Clearances &amp; access</li><li>Constructability review</li><li>Issue tracking</li></ul></div>
+      <div class="area key"><span class="mono">D</span><h3>Fabrication &amp; shop drawings</h3>
+        <ul><li>Fabrication-ready piping models</li><li>Piping shop drawings</li><li>Spool maps &amp; 3D spool maps</li><li>Pipe segmentation</li><li>Cut lengths &amp; elevations</li><li>BOM &amp; takeoffs</li><li>Transport constraints</li></ul></div>
+      <div class="area" style="grid-column:1/-1;border-right:0;padding-right:0"><span class="mono">E</span><h3>Construction &amp; technical coordination</h3>
+        <ul><li>RFI review &amp; responses</li><li>Submittal &amp; spec review</li><li>Field coordination</li><li>Client &amp; contractor meetings</li><li>Deliverable tracking</li><li>Guiding fresh BIM engineers</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ===== Software ===== -->
+  <section class="sheet" aria-labelledby="sw">
+    <div class="sheet-head">
+      <div class="sheet-no">M-005<small>Software</small></div>
+      <div><h2 id="sw">Software schedule</h2><p>BIM and coordination tools first, then the engineering design programs I use for calculations and sizing.</p></div>
+    </div>
+    <div class="body-indent tablebox">
+      <table class="schedule">
+        <thead><tr><th>Tag</th><th>Software</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td>SW-01</td><td>Autodesk Revit</td><td>MEP and fabrication modeling, families, sheets and documentation</td></tr>
+          <tr><td>SW-02</td><td>Navisworks Manage</td><td>Clash detection, model review, coordination and issue resolution</td></tr>
+          <tr><td>SW-03</td><td>Fabrication CADmep</td><td>Mechanical piping fabrication workflows</td></tr>
+          <tr><td>SW-04</td><td>Autodesk Construction Cloud</td><td>Model sharing and project coordination</td></tr>
+          <tr><td>SW-05</td><td>Autodesk ReCap</td><td>Point cloud processing for existing conditions</td></tr>
+          <tr><td>SW-06</td><td>Bluebeam Revu</td><td>Drawing review, markups and coordination comments</td></tr>
+        </tbody>
+      </table>
+      <h3 class="tab-title">Engineering design programs</h3>
+      <table class="schedule">
+        <thead><tr><th>Tag</th><th>Software</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr><td>ED-01</td><td>Carrier HAP</td><td>Cooling and heating load calculations, system selection</td></tr>
+          <tr><td>ED-02</td><td>McQuay Duct Sizer</td><td>Duct sizing for supply, return and exhaust systems</td></tr>
+          <tr><td>ED-03</td><td>McQuay Pipe Sizer</td><td>Pipe sizing for chilled and heating water systems</td></tr>
+          <tr><td>ED-04</td><td>Elite Fire</td><td>Fire sprinkler hydraulic calculations to NFPA 13</td></tr>
+          <tr><td>ED-05</td><td>SolidWorks</td><td>3D mechanical design, rendering and FEA</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== Codes ===== -->
+  <section class="sheet" aria-labelledby="cd">
+    <div class="sheet-head">
+      <div class="sheet-no">M-006<small>Codes</small></div>
+      <div><h2 id="cd">Codes &amp; standards</h2><p>The references I work to when modeling, sizing and detailing mechanical, fire protection and plumbing systems.</p></div>
+    </div>
+    <div class="codes">
+      <article><span class="mono">HVAC · Ductwork</span><h3>SMACNA</h3><p>HVAC Duct Construction Standards: duct construction, gauges, reinforcement, hangers and supports.</p></article>
+      <article><span class="mono">HVAC · Design</span><h3>ASHRAE</h3><p>ASHRAE Handbook for load calculations, system design and duct sizing.</p><p class="sub">ASHRAE 62.1 ventilation</p></article>
+      <article class="fire"><span class="mono">Fire protection</span><h3>NFPA</h3><p>Fire protection design, with sprinkler hydraulic calculations in Elite Fire.</p><p class="sub">NFPA 13 sprinklers · NFPA 14 standpipes · NFPA 20 fire pumps</p></article>
+      <article><span class="mono">Plumbing</span><h3>IPC</h3><p>International Plumbing Code requirements for fixtures, drainage and water supply.</p></article>
+    </div>
+  </section>
+
+  <!-- ===== Case study ===== -->
+  <section class="sheet" aria-labelledby="lk">
+    <div class="sheet-head">
+      <div class="sheet-no" style="color:var(--hw)">P-01<small>Featured project</small></div>
+      <div>
+        <h2 id="lk">Lime Kiln Middle School</h2>
+        <p>MEP BIM modeling of existing and new systems, Scan-to-BIM, multidisciplinary coordination and clash detection, mechanical piping fabrication modeling, detailed shop drawings, spool mapping, and spool fabrication drawings.</p>
+      </div>
+    </div>
+
+    <figure class="school-photo">
+      <img src="img/school.webp" loading="lazy" width="975" height="470" alt="Lime Kiln Middle School main entrance, Fulton, Maryland" decoding="async">
+      <figcaption class="mono"><span>Lime Kiln Middle School · Fulton, MD</span><span>Photo: Homes.com</span></figcaption>
+    </figure>
+
+    <div class="case-meta">
+      <div><span class="mono">Location</span><span>Fulton, Maryland, USA</span></div>
+      <div><span class="mono">Type</span><span>K–12 school, MEP renovation</span></div>
+      <div><span class="mono">My role</span><span>Mechanical BIM Engineer</span></div>
+      <div><span class="mono">Systems</span><span>HW, CHW, refrigerant, rooftop units</span></div>
+    </div>
+
+    <div class="case-intro">
+      <div>
+        <h3>Overview</h3>
+        <p>New heating water and chilled water piping had to be routed through an occupied, existing school, tied into equipment on the roof and broken into spools that could be built off site and delivered. The work depended on knowing what was really in the ceilings, not only what the old drawings showed.</p>
+      </div>
+      <div>
+        <h3>My responsibilities</h3>
+        <ul class="resp">
+          <li>Scan-to-BIM and existing-condition verification</li>
+          <li>Revit MEP modeling</li>
+          <li>Heating and chilled water piping</li>
+          <li>Rooftop equipment connections</li>
+          <li>Navisworks clash detection</li>
+          <li>Fabrication modeling</li>
+          <li>Piping shop drawings</li>
+          <li>HVP spool maps and spool drawings</li>
+          <li>Pipe segmentation and optimization</li>
+          <li>Coordination with U.S. stakeholders</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="plates-real">
+    <div class="prow" style="--cols:2.092fr">
+      <figure class="shot-fig">
+        <button class="shot" type="button" data-key="p01" data-full="img/p01.webp" data-web="img/web/p01.webp" data-light-full="img/light/p01.webp" data-light-web="img/web/light/p01.webp" aria-label="Open full size: Point cloud and Revit model"><img class="drawing" src="img/web/p01.webp" width="3000" height="1435" alt="Point cloud of the school overlaid with the Revit MEP model, isometric view" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+        <figcaption class="cap"><span class="mono">01</span><div><b>Point cloud and Revit model</b><span>Existing conditions modeled in Revit from the point cloud of the whole building.</span></div></figcaption>
+      </figure>
+    </div>
+    <div class="prow" style="--cols:1.376fr 1.807fr">
+      <figure class="shot-fig">
+        <button class="shot" type="button" data-key="p02" data-full="img/p02.webp" data-web="img/web/p02.webp" data-light-full="img/light/p02.webp" data-light-web="img/web/light/p02.webp" aria-label="Open full size: Existing to remain: point cloud vs. Revit"><img class="drawing" src="img/web/p02.webp" width="3000" height="2181" alt="Existing piping modeled in Revit shown inside the point cloud" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+        <figcaption class="cap"><span class="mono">02</span><div><b>Existing to remain: point cloud vs. Revit</b><span>Existing systems modeled in Revit and checked against the point cloud.</span></div></figcaption>
+      </figure>
+      <figure class="shot-fig">
+        <button class="shot screen" type="button" data-key="p03" data-full="img/p03.webp" data-web="img/web/p03.webp" aria-label="Open full size: Navisworks view"><img src="img/web/p03.webp" width="1422" height="787" alt="Navisworks federated model with ductwork and piping color-coded by system" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+        <figcaption class="cap"><span class="mono">03</span><div><b>Navisworks view</b><span>Federated model review and clash detection in Navisworks.</span></div></figcaption>
+      </figure>
+    </div>
+    <div class="prow" style="--cols:1.718fr 1.500fr">
+      <figure class="shot-fig">
+        <button class="shot" type="button" data-key="p04" data-full="img/p04.webp" data-web="img/web/p04.webp" data-light-full="img/light/p04.webp" data-light-web="img/web/light/p04.webp" aria-label="Open full size: FCU &amp; hook-ups"><img class="drawing" src="img/web/p04.webp" width="3000" height="1746" alt="Fan coil unit with heating and chilled water hook-up piping, 3D view" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+        <figcaption class="cap"><span class="mono">04</span><div><b>FCU &amp; hook-ups</b><span>Fan coil unit piping connections and hook-up details.</span></div></figcaption>
+      </figure>
+      <figure class="shot-fig">
+        <button class="shot" type="button" data-key="p05" data-full="img/p05.webp" data-web="img/web/p05.webp" data-light-full="img/light/p05.webp" data-light-web="img/web/light/p05.webp" aria-label="Open full size: Refrigerant piping"><img class="drawing" src="img/web/p05.webp" width="3000" height="2000" alt="Sheet showing ACCU-01 and RTU-01 refrigerant piping in 3D, plan, elevation and schedule" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+        <figcaption class="cap"><span class="mono">05</span><div><b>Refrigerant piping</b><span>Connections between ACCU-01 and RTU-01.</span></div></figcaption>
+      </figure>
+    </div>
+    <div class="prow" style="--cols:1.363fr 1.441fr">
+      <figure class="shot-fig">
+        <button class="shot" type="button" data-key="p06" data-full="img/p06.webp" data-web="img/web/p06.webp" data-light-full="img/light/p06.webp" data-light-web="img/web/light/p06.webp" aria-label="Open full size: HVP spool map"><img class="drawing" src="img/web/p06.webp" width="3148" height="2310" alt="HVP piping spool map with spool tags along the run" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+        <figcaption class="cap"><span class="mono">06</span><div><b>HVP spool map</b><span>Spool tags, segmentation and weld points.</span></div></figcaption>
+      </figure>
+      <figure class="shot-fig">
+        <button class="shot" type="button" data-key="p07" data-full="img/p07.webp" data-web="img/web/p07.webp" data-light-full="img/light/p07.webp" data-light-web="img/web/light/p07.webp" aria-label="Open full size: Spool fabrication drawing"><img class="drawing" src="img/web/p07.webp" width="3200" height="2220" alt="Spool fabrication drawing with elevations, isometric view, pipe schedule and part list" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+        <figcaption class="cap"><span class="mono">07</span><div><b>Spool fabrication drawing</b><span>Dimensions, elevations, cut lengths, pipe schedule and part list.</span></div></figcaption>
+      </figure>
+    </div>
+    </div>
+
+    <div class="storyline">
+      <div><span class="mono">Design intent</span><h4>What the engineer drew</h4><p>New HW and CHW systems and rooftop equipment per the design documents.</p></div>
+      <div><span class="mono">Field conditions</span><h4>What the scan showed</h4><p>Existing piping and structure as built, including areas the scan only partly covered.</p></div>
+      <div><span class="mono">Coordination</span><h4>What we decided</h4><p>Routing, elevations and clearances agreed with the other trades in Navisworks.</p></div>
+      <div class="fab"><span class="mono">Fabrication</span><h4>What the shop built</h4><p>Spools cut to length and split to respect transportation limits.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== More projects ===== -->
+  <section class="sheet" aria-labelledby="mp">
+    <div class="sheet-head">
+      <div class="sheet-no">P-02<small>Projects</small></div>
+      <div><h2 id="mp">More project work</h2><p>Other work from my INSTUDIO and Navy roles.</p></div>
+    </div>
+    <div class="more">
+      <article><span class="mono">INSTUDIO · KSA / GCC</span><h3>MEP shop drawings</h3><p>Revit shop drawings and Navisworks coordination for Gulf projects.</p></article>
+      <article><span class="mono">Egyptian Navy · Alexandria</span><h3>East Alexandria Development</h3><p>Plumbing design and review in Revit MEP, plus site supervision during execution.</p></article>
+      
+    </div>
+  </section>
+
+  <!-- ===== Previous work samples ===== -->
+  <section class="sheet" aria-labelledby="ap">
+    <div class="sheet-head">
+      <div class="sheet-no">P-03<small>Earlier work</small></div>
+      <div><h2 id="ap">Previous work samples</h2><p>Earlier modeling and design work, grouped by system.</p></div>
+    </div>
+
+    <div class="sys">
+      <div class="sys-head"><h3><span class="sw" style="background:var(--hw)"></span>Firefighting</h3><p>Sprinkler and standpipe distribution, and a fire pump room with diesel and electric fire pumps, modeled in Revit.</p></div>
+      <div class="plates-real ff">
+      <div class="prow" style="--cols:1.049fr 1.453fr">
+        <figure class="shot-fig">
+          <button class="shot screen" type="button" data-key="f03" data-full="img/f03.webp" data-web="img/web/f03.webp" data-light-full="img/light/f03.webp" data-light-web="img/web/light/f03.webp" aria-label="Open full size: Sprinkler and standpipe layout"><img src="img/web/f03.webp" width="2800" height="2669" alt="Ground floor plan with sprinkler and standpipe piping, pipe sizes and FM200 rooms" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+          <figcaption class="cap"><span class="mono">F-01</span><div><b>Sprinkler and standpipe layout</b><span>Ground floor distribution piping with pipe sizes. FM200 rooms marked.</span></div></figcaption>
+        </figure>
+        <figure class="shot-fig">
+          <button class="shot screen" type="button" data-key="f01" data-full="img/f01.webp" data-web="img/web/f01.webp" data-light-full="img/light/f01.webp" data-light-web="img/web/light/f01.webp" aria-label="Open full size: Fire pump room, 3D view"><img src="img/web/f01.webp" width="2400" height="1652" alt="3D view of the fire pump room with pumps, header piping, valves and controllers" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+          <figcaption class="cap"><span class="mono">F-02</span><div><b>Fire pump room, 3D view</b><span>Diesel and electric fire pumps with their piping, valves and controllers.</span></div></figcaption>
+        </figure>
+      </div>
+      <div class="prow" style="--cols:1fr">
+        <figure class="shot-fig">
+          <button class="shot screen" type="button" data-key="f02" data-full="img/f02.webp" data-web="img/web/f02.webp" data-light-full="img/light/f02.webp" data-light-web="img/web/light/f02.webp" aria-label="Open full size: Pump room sections"><img src="img/web/f02.webp" width="2400" height="1333" alt="Section views through the diesel and electric fire pumps with labeled suction, discharge, relief and sensing lines" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+          <figcaption class="cap"><span class="mono">F-03</span><div><b>Pump room sections</b><span>Diesel and electric fire pump sections: suction and discharge piping, relief valve, sensing line and flow meter.</span></div></figcaption>
+        </figure>
+      </div>
+      </div>
+    </div>
+
+    <div class="sys">
+      <div class="sys-head"><h3><span class="sw" style="background:var(--chw)"></span>HVAC</h3><p>Ductwork, piping, equipment and connections.</p></div>
+      <div class="plates-real ff">
+      <div class="prow" style="--cols:1.241fr 1.124fr">
+        <figure class="shot-fig">
+          <button class="shot screen" type="button" data-key="h01" data-full="img/h01.webp" data-web="img/web/h01.webp" data-light-full="img/light/h01.webp" data-light-web="img/web/light/h01.webp" aria-label="Open full size: HVAC model overview"><img src="img/web/h01.webp" width="3000" height="2417" alt="Isometric 3D view: HVAC ductwork, piping and equipment on one half, rendered building on the other" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+          <figcaption class="cap"><span class="mono">H-01</span><div><b>HVAC model overview</b><span>Ductwork, piping and equipment in the building model, shown beside the rendered building.</span></div></figcaption>
+        </figure>
+        <figure class="shot-fig">
+          <button class="shot screen" type="button" data-key="h02" data-full="img/h02.webp" data-web="img/web/h02.webp" data-light-full="img/light/h02.webp" data-light-web="img/web/light/h02.webp" aria-label="Open full size: Ductwork &amp; piping layout"><img src="img/web/h02.webp" width="3400" height="3026" alt="Ground floor plan with color-coded ductwork, piping and room airflow labels" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+          <figcaption class="cap"><span class="mono">H-02</span><div><b>Ductwork &amp; piping layout</b><span>Ground floor plan with supply and return ductwork, HVAC piping and airflow per room in CFM.</span></div></figcaption>
+        </figure>
+      </div>
+      <div class="prow" style="--cols:1fr">
+        <figure class="shot-fig">
+          <button class="shot screen" type="button" data-key="h03" data-full="img/h03.webp" data-web="img/web/h03.webp" data-light-full="img/light/h03.webp" data-light-web="img/web/light/h03.webp" aria-label="Open full size: HVAC equipment"><img src="img/web/h03.webp" width="3600" height="3046" alt="Sheet with hydronic piping plan, 3D callouts of chillers, pumps and FAHU, and three hook-up sections" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+          <figcaption class="cap"><span class="mono">H-03</span><div><b>HVAC equipment</b><span>Hydronic piping plan with chillers, pumps and FAHUs, 3D callouts, and pump, chiller and FAHU hook-up sections.</span></div></figcaption>
+        </figure>
+      </div>
+      </div>
+    </div>
+
+    <div class="sys">
+      <div class="sys-head"><h3><span class="sw" style="background:var(--graphite)"></span>Plumbing</h3><p>Course project, ASEC Academy BIM &amp; MEP Design Program.</p></div>
+      <div class="plates-real ff">
+      <div class="prow" style="--cols:1.237fr 1.226fr">
+        <figure class="shot-fig">
+          <button class="shot screen" type="button" data-key="pl02" data-full="img/pl02.webp" data-web="img/web/pl02.webp" data-light-full="img/light/pl02.webp" data-light-web="img/web/light/pl02.webp" aria-label="Open full size: Toilet area section"><img src="img/web/pl02.webp" width="1861" height="1505" alt="Section through the toilet area with labeled soil, waste and vent piping and the exhaust duct" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+          <figcaption class="cap"><span class="mono">PL-01</span><div><b>Toilet area section</b><span>110 mm soil, 75 mm waste and 50 mm vent piping, with the exhaust duct.</span></div></figcaption>
+        </figure>
+        <figure class="shot-fig">
+          <button class="shot screen" type="button" data-key="pl03" data-full="img/pl03.webp" data-web="img/web/pl03.webp" data-light-full="img/light/pl03.webp" data-light-web="img/web/light/pl03.webp" aria-label="Open full size: Toilet block, 3D view"><img src="img/web/pl03.webp" width="2007" height="1637" alt="3D view of a toilet block with drainage, vent and water supply piping to the fixtures" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+          <figcaption class="cap"><span class="mono">PL-02</span><div><b>Toilet block, 3D view</b><span>Sanitary, vent and water supply piping to the fixtures, with ductwork above.</span></div></figcaption>
+        </figure>
+      </div>
+      <div class="prow" style="--cols:1.035fr 1.009fr 1.087fr">
+        <figure class="shot-fig">
+          <button class="shot screen" type="button" data-key="pl04" data-full="img/pl04.webp" data-web="img/web/pl04.webp" data-light-full="img/light/pl04.webp" data-light-web="img/web/light/pl04.webp" aria-label="Open full size: Sanitary system plan"><img src="img/web/pl04.webp" width="1512" height="1461" alt="Toilet area plan with the sanitary drainage piping from each fixture" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+          <figcaption class="cap"><span class="mono">PL-03</span><div><b>Sanitary system plan</b><span>Drainage piping from every fixture in the toilet area, in plan.</span></div></figcaption>
+        </figure>
+        <figure class="shot-fig">
+          <button class="shot screen" type="button" data-key="pl05" data-full="img/pl05.webp" data-web="img/web/pl05.webp" data-light-full="img/light/pl05.webp" data-light-web="img/web/light/pl05.webp" aria-label="Open full size: Water supply system plan"><img src="img/web/pl05.webp" width="1474" height="1461" alt="Toilet area plan with water supply piping, pipe sizes, BOP levels and dimensions" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+          <figcaption class="cap"><span class="mono">PL-04</span><div><b>Water supply system plan</b><span>Supply piping to each fixture with pipe sizes, BOP levels and dimensions.</span></div></figcaption>
+        </figure>
+        <figure class="shot-fig">
+          <button class="shot screen" type="button" data-key="pl06" data-full="img/pl06.webp" data-web="img/web/pl06.webp" data-light-full="img/light/pl06.webp" data-light-web="img/web/light/pl06.webp" aria-label="Open full size: Fixture connections, 3D view"><img src="img/web/pl06.webp" width="1886" height="1735" alt="3D view of three urinals and two lavatories with their drainage and water supply piping" loading="lazy" decoding="async"><i></i><i></i><i></i><i></i><span class="zoom mono">View full size</span></button>
+          <figcaption class="cap"><span class="mono">PL-05</span><div><b>Fixture connections, 3D view</b><span>Urinals and lavatories with their drainage and water supply piping.</span></div></figcaption>
+        </figure>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Education ===== -->
+  <section class="sheet" aria-labelledby="ed">
+    <div class="sheet-head">
+      <div class="sheet-no">M-007<small>Education</small></div>
+      <div><h2 id="ed">Education &amp; training</h2></div>
+    </div>
+    <div class="edu body-indent">
+      <div>
+        <span class="mono">2019 – 2024 · GPA 3.04 / 4.00</span>
+        <h3>B.Sc. Mechanical Engineering, Alexandria University</h3>
+        <p>Graduation project, grade A+: firefighting system design to NFPA and HVAC design to the ASHRAE Handbook. Sub-team leader for HVAC and firefighting; cooling loads by hand and in HAP, duct sizing, system selection and quantity takeoff.</p>
+        <p>Earlier, mechanical team member on the MIA ROV team (SolidWorks modeling and FEA). The team placed first at the MATE ROV competition in Egypt.</p>
+      </div>
+      <ul class="certs">
+        <li><span>NIQAT BIM Management Diploma</span><span>From Oct 2026</span></li>
+        <li><span>NIQAT: Revit Core Knowledge, ACC, Navisworks Manage 2025, Solibri</span><span>Jun 2026</span></li>
+        <li><span>ASEC Academy: BIM &amp; MEP Design Program</span><span>May 2025</span></li>
+        <li><span>English, professional working proficiency (B2)</span><span>Language</span></li>
+        <li><span>Arabic</span><span>Native</span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ===== Contact ===== -->
+<footer class="contact" aria-labelledby="ct">
+  <div class="wrap">
+    <h2 id="ct">Let's coordinate <b>the next one.</b></h2>
+    <div class="cbody">
+    <div class="clist">
+      <div><span class="mono">Email</span><span id="em" data-value="mohmedfayad9@gmail.com">Mohmedfayad9@gmail.com</span><button class="copy" type="button" data-copy="em">Copy</button></div>
+      <div><span class="mono">Phone</span><span>+20 111 302 1183</span></div>
+      <div><span class="mono">LinkedIn</span><a href="https://linkedin.com/in/mohamed-fayad2001" target="_blank" rel="noopener">in/mohamed-fayad2001</a></div>
+      <div><span class="mono">Location</span><span>Alexandria, Egypt · open to relocation</span></div>
+    </div>
+    <div class="qrbox"><div class="qrtile"><svg class="qr" viewBox="0 0 33 33" role="img" aria-label="QR code linking to LinkedIn profile" shape-rendering="crispEdges"><path fill="currentColor" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM8,0h1v1h-1zM11,0h1v1h-1zM13,0h1v1h-1zM14,0h1v1h-1zM15,0h1v1h-1zM16,0h1v1h-1zM18,0h1v1h-1zM23,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM29,0h1v1h-1zM30,0h1v1h-1zM31,0h1v1h-1zM32,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM11,1h1v1h-1zM13,1h1v1h-1zM14,1h1v1h-1zM16,1h1v1h-1zM18,1h1v1h-1zM19,1h1v1h-1zM20,1h1v1h-1zM24,1h1v1h-1zM26,1h1v1h-1zM32,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM9,2h1v1h-1zM12,2h1v1h-1zM14,2h1v1h-1zM15,2h1v1h-1zM17,2h1v1h-1zM18,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM23,2h1v1h-1zM24,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM32,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM11,3h1v1h-1zM16,3h1v1h-1zM17,3h1v1h-1zM19,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM29,3h1v1h-1zM30,3h1v1h-1zM32,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM9,4h1v1h-1zM11,4h1v1h-1zM16,4h1v1h-1zM19,4h1v1h-1zM21,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM29,4h1v1h-1zM30,4h1v1h-1zM32,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM10,5h1v1h-1zM12,5h1v1h-1zM15,5h1v1h-1zM17,5h1v1h-1zM18,5h1v1h-1zM20,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM32,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM29,6h1v1h-1zM30,6h1v1h-1zM31,6h1v1h-1zM32,6h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM12,7h1v1h-1zM14,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM19,7h1v1h-1zM20,7h1v1h-1zM21,7h1v1h-1zM23,7h1v1h-1zM0,8h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM15,8h1v1h-1zM17,8h1v1h-1zM20,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM26,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM32,8h1v1h-1zM0,9h1v1h-1zM1,9h1v1h-1zM3,9h1v1h-1zM7,9h1v1h-1zM9,9h1v1h-1zM11,9h1v1h-1zM14,9h1v1h-1zM15,9h1v1h-1zM16,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM20,9h1v1h-1zM21,9h1v1h-1zM23,9h1v1h-1zM25,9h1v1h-1zM29,9h1v1h-1zM30,9h1v1h-1zM31,9h1v1h-1zM0,10h1v1h-1zM2,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM14,10h1v1h-1zM15,10h1v1h-1zM18,10h1v1h-1zM23,10h1v1h-1zM26,10h1v1h-1zM29,10h1v1h-1zM31,10h1v1h-1zM0,11h1v1h-1zM1,11h1v1h-1zM5,11h1v1h-1zM7,11h1v1h-1zM13,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM22,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM31,11h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM13,12h1v1h-1zM15,12h1v1h-1zM16,12h1v1h-1zM22,12h1v1h-1zM23,12h1v1h-1zM26,12h1v1h-1zM27,12h1v1h-1zM28,12h1v1h-1zM29,12h1v1h-1zM1,13h1v1h-1zM3,13h1v1h-1zM8,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM17,13h1v1h-1zM18,13h1v1h-1zM19,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM27,13h1v1h-1zM29,13h1v1h-1zM30,13h1v1h-1zM0,14h1v1h-1zM2,14h1v1h-1zM3,14h1v1h-1zM4,14h1v1h-1zM6,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM11,14h1v1h-1zM12,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM18,14h1v1h-1zM20,14h1v1h-1zM23,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM28,14h1v1h-1zM31,14h1v1h-1zM0,15h1v1h-1zM1,15h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM7,15h1v1h-1zM8,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM12,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM17,15h1v1h-1zM18,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM25,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM0,16h1v1h-1zM3,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM10,16h1v1h-1zM11,16h1v1h-1zM13,16h1v1h-1zM14,16h1v1h-1zM17,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM22,16h1v1h-1zM24,16h1v1h-1zM26,16h1v1h-1zM28,16h1v1h-1zM31,16h1v1h-1zM10,17h1v1h-1zM13,17h1v1h-1zM15,17h1v1h-1zM18,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM29,17h1v1h-1zM30,17h1v1h-1zM31,17h1v1h-1zM0,18h1v1h-1zM1,18h1v1h-1zM2,18h1v1h-1zM6,18h1v1h-1zM9,18h1v1h-1zM13,18h1v1h-1zM15,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM23,18h1v1h-1zM24,18h1v1h-1zM27,18h1v1h-1zM29,18h1v1h-1zM31,18h1v1h-1zM2,19h1v1h-1zM3,19h1v1h-1zM7,19h1v1h-1zM8,19h1v1h-1zM10,19h1v1h-1zM13,19h1v1h-1zM17,19h1v1h-1zM18,19h1v1h-1zM21,19h1v1h-1zM24,19h1v1h-1zM25,19h1v1h-1zM27,19h1v1h-1zM31,19h1v1h-1zM1,20h1v1h-1zM2,20h1v1h-1zM3,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM8,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM15,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM26,20h1v1h-1zM28,20h1v1h-1zM29,20h1v1h-1zM31,20h1v1h-1zM32,20h1v1h-1zM0,21h1v1h-1zM1,21h1v1h-1zM2,21h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM11,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM16,21h1v1h-1zM17,21h1v1h-1zM19,21h1v1h-1zM21,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM24,21h1v1h-1zM25,21h1v1h-1zM27,21h1v1h-1zM29,21h1v1h-1zM30,21h1v1h-1zM31,21h1v1h-1zM3,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM9,22h1v1h-1zM11,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM16,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM25,22h1v1h-1zM27,22h1v1h-1zM29,22h1v1h-1zM31,22h1v1h-1zM2,23h1v1h-1zM5,23h1v1h-1zM7,23h1v1h-1zM9,23h1v1h-1zM13,23h1v1h-1zM17,23h1v1h-1zM18,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM25,23h1v1h-1zM26,23h1v1h-1zM28,23h1v1h-1zM29,23h1v1h-1zM31,23h1v1h-1zM0,24h1v1h-1zM1,24h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM11,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM18,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM8,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM21,25h1v1h-1zM23,25h1v1h-1zM24,25h1v1h-1zM28,25h1v1h-1zM30,25h1v1h-1zM31,25h1v1h-1zM0,26h1v1h-1zM1,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM9,26h1v1h-1zM12,26h1v1h-1zM13,26h1v1h-1zM15,26h1v1h-1zM18,26h1v1h-1zM24,26h1v1h-1zM26,26h1v1h-1zM28,26h1v1h-1zM29,26h1v1h-1zM31,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM11,27h1v1h-1zM12,27h1v1h-1zM13,27h1v1h-1zM14,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM20,27h1v1h-1zM22,27h1v1h-1zM24,27h1v1h-1zM28,27h1v1h-1zM0,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM13,28h1v1h-1zM15,28h1v1h-1zM16,28h1v1h-1zM19,28h1v1h-1zM22,28h1v1h-1zM24,28h1v1h-1zM25,28h1v1h-1zM26,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM31,28h1v1h-1zM0,29h1v1h-1zM2,29h1v1h-1zM3,29h1v1h-1zM4,29h1v1h-1zM6,29h1v1h-1zM9,29h1v1h-1zM10,29h1v1h-1zM14,29h1v1h-1zM17,29h1v1h-1zM18,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM23,29h1v1h-1zM26,29h1v1h-1zM27,29h1v1h-1zM28,29h1v1h-1zM29,29h1v1h-1zM31,29h1v1h-1zM0,30h1v1h-1zM2,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM6,30h1v1h-1zM10,30h1v1h-1zM11,30h1v1h-1zM12,30h1v1h-1zM13,30h1v1h-1zM14,30h1v1h-1zM15,30h1v1h-1zM18,30h1v1h-1zM20,30h1v1h-1zM21,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM27,30h1v1h-1zM28,30h1v1h-1zM0,31h1v1h-1zM6,31h1v1h-1zM9,31h1v1h-1zM10,31h1v1h-1zM11,31h1v1h-1zM13,31h1v1h-1zM14,31h1v1h-1zM15,31h1v1h-1zM16,31h1v1h-1zM17,31h1v1h-1zM18,31h1v1h-1zM21,31h1v1h-1zM24,31h1v1h-1zM25,31h1v1h-1zM0,32h1v1h-1zM1,32h1v1h-1zM2,32h1v1h-1zM3,32h1v1h-1zM4,32h1v1h-1zM5,32h1v1h-1zM6,32h1v1h-1zM8,32h1v1h-1zM9,32h1v1h-1zM11,32h1v1h-1zM12,32h1v1h-1zM13,32h1v1h-1zM14,32h1v1h-1zM17,32h1v1h-1zM19,32h1v1h-1zM20,32h1v1h-1zM21,32h1v1h-1zM22,32h1v1h-1zM24,32h1v1h-1zM25,32h1v1h-1zM26,32h1v1h-1zM32,32h1v1h-1z"/></svg></div><span class="mono">Scan for LinkedIn</span></div>
+    </div>
+    <div class="foot mono"><span>Mohamed Fayad · MEP BIM Engineer</span><span>Rev A · Nov 2026</span></div>
+  </div>
+</footer>
+
+<div class="lightbox fit" id="lb" hidden role="dialog" aria-modal="true" aria-label="Full size image">
+  <div class="lb-bar"><span class="mono" id="lbTitle"></span><span style="display:flex;gap:8px"><button type="button" id="lbZoom">Actual size</button><button type="button" id="lbClose">Close</button></span></div>
+  <div class="lb-scroll"><img id="lbImg" alt=""></div>
+</div>
+
+<script>
+// ---- light / dark theme: swaps drawings to versions whose background matches the page ----
+(function(){
+  const root=document.documentElement, btns=document.querySelectorAll('.seg button[data-mode]'), shots=document.querySelectorAll('.shot[data-light-web]');
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  shots.forEach(b=>{b.dataset.darkFull=b.dataset.full;b.dataset.darkWeb=b.dataset.web});
+  function swap(im,src,anim){
+    if(im.getAttribute('src')===src)return;
+    if(!anim||!im.complete){im.setAttribute('src',src);return}
+    im.classList.add('swap');
+    setTimeout(()=>{const done=()=>{im.classList.remove('swap');im.classList.add('swapin');setTimeout(()=>im.classList.remove('swapin'),400)};
+      im.addEventListener('load',done,{once:true});im.setAttribute('src',src);if(im.complete)done()},200);
+  }
+  function set(m,anim){
+    if(anim&&!calm){root.classList.add('theming');setTimeout(()=>root.classList.remove('theming'),550)}
+    if(m==='light')root.dataset.theme='light';else delete root.dataset.theme;
+    shots.forEach(b=>{const L=m==='light';b.dataset.full=L?b.dataset.lightFull:b.dataset.darkFull;swap(b.querySelector('img'),L?b.dataset.lightWeb:b.dataset.darkWeb,anim&&!calm)});
+    btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===m)));
+    const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.content=m==='light'?'#E8EBE8':'#222A33';
+    try{localStorage.setItem('mf-theme',m)}catch(e){}
+  }
+  let m='light';try{m=localStorage.getItem('mf-theme')||m}catch(e){}
+  set(m,false);btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.mode,true)));
+})();
+// ---- motion layer: reveals, workflow flow, point cloud scan, hero grid light (skipped for reduced motion) ----
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  const root=document.documentElement; root.classList.add('motion');
+  const sel='.sheet-head,.about-text,.quick,.job,.area,.tablebox,.codes>article,.school-photo,.case-meta,.case-intro,.prow,.storyline>div,.more>article,.sys-head,.edu>*,.contact h2,.cbody';
+  const els=[...document.querySelectorAll(sel)];
+  els.forEach(el=>{el.classList.add('rv');const sib=[...el.parentElement.children].filter(c=>c.matches(sel));const i=sib.indexOf(el);if(sib.length>1)el.style.setProperty('--d',(Math.min(i,4)*0.08).toFixed(2)+'s')});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+  els.forEach(el=>io.observe(el));
+  const run=document.querySelector('.run');
+  if(run){const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run.classList.add('in');ro.disconnect()}}),{threshold:0.45});ro.observe(run)}
+  // point cloud plate: one scan pass reveals the image the first time it is seen
+  const pc=document.querySelector('.shot[data-key="p01"]');
+  if(pc){const im=pc.querySelector('img');im.loading='eager';pc.classList.add('scan');let seen=false;   // clipped images are never lazy-loaded, so load this one eagerly
+    const go=()=>{if(!seen||!im.complete||!im.naturalWidth||pc.classList.contains('go'))return;pc.classList.add('go');setTimeout(()=>pc.classList.add('scanned'),2100)};
+    im.addEventListener('load',go);
+    const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen=true;go();so.disconnect();setTimeout(()=>pc.classList.add('scanned'),6000)}}),{threshold:0.35});so.observe(pc);}
+  // hero: drafting grid lights up around the mouse
+  const hero=document.querySelector('.hero');
+  if(hero&&matchMedia('(hover: hover)').matches){
+    let tx=.78,ty=.42,x=tx,y=ty,raf=0;
+    const tick=()=>{x+=(tx-x)*.12;y+=(ty-y)*.12;hero.style.setProperty('--mx',(x*100).toFixed(2)+'%');hero.style.setProperty('--my',(y*100).toFixed(2)+'%');raf=(Math.abs(tx-x)+Math.abs(ty-y)>.0008)?requestAnimationFrame(tick):0};
+    hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;if(!raf)raf=requestAnimationFrame(tick)});
+    hero.addEventListener('pointerleave',()=>{tx=.78;ty=.42;if(!raf)raf=requestAnimationFrame(tick)});
+  }
+})();
+
+
+// ---- lightbox ----
+(function(){
+  const lb=document.getElementById('lb'),img=document.getElementById('lbImg'),t=document.getElementById('lbTitle'),z=document.getElementById('lbZoom');
+  let last=null;
+  document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{last=b;img.src=b.dataset.full;img.alt=b.querySelector('img').alt;t.textContent=b.closest('figure').querySelector('b').textContent;lb.classList.add('fit');z.textContent='Actual size';lb.hidden=false;document.getElementById('lbClose').focus()}));
+  function close(){lb.hidden=true;img.removeAttribute('src');last&&last.focus()}
+  document.getElementById('lbClose').addEventListener('click',close);
+  z.addEventListener('click',()=>{const fit=lb.classList.toggle('fit');z.textContent=fit?'Actual size':'Fit to screen'});
+  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});
+})();
+
+
+// ---- copy email ----
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+  const src=document.getElementById(b.dataset.copy), txt=src.dataset.value||src.textContent;
+  const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(sel)}else sel();
+  function sel(){const r=document.createRange();r.selectNodeContents(src);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+}));
+
+</script>
+</body>
+</html>
